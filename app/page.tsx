@@ -21,9 +21,9 @@ export default function Home() {
             <img src="/logo-unique-roof.svg" alt="Unique Roof" style={{ height: 44 }} />
             <p className="muted" style={{ margin: "14px 0 0" }}>uniqueroof.net</p>
           </a>
-          <a href="https://www.baluengg.com/" rel="noopener">
+          <a href="https://baluengineering.com/" rel="noopener">
             <img src="/logo-balu.svg" alt="Balu Engineering Works" style={{ height: 44 }} />
-            <p className="muted" style={{ margin: "14px 0 0" }}>baluengg.com</p>
+            <p className="muted" style={{ margin: "14px 0 0" }}>baluengineering.com</p>
           </a>
         </div>
         <p className="phones">+91 98422 40422 &nbsp;·&nbsp; +91 98422 40423</p>

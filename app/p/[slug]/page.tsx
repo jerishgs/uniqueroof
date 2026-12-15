@@ -32,7 +32,7 @@ export default async function ViewerPage({ params }: { params: Promise<{ slug: s
           <div className="muted hide-sm">{p.project_name}</div>
         </div>
         <div className="hide-sm" style={{ fontSize: 12 }}>
-          <a href="tel:+919842240422" rel="nofollow">+91 98422 40422</a> · <a href="tel:+919842240423" rel="nofollow">+91 98422 40423</a>
+          Contact us for queries: <a href="tel:+919842240422" rel="nofollow">+91 98422 40422</a> · <a href="tel:+919842240423" rel="nofollow">+91 98422 40423</a>
         </div>
       </header>
 
@@ -58,7 +58,7 @@ export default async function ViewerPage({ params }: { params: Promise<{ slug: s
       <footer>
         Design &amp; Visualisation Rights Reserved © Unique Roof Pvt Ltd &amp; Balu Engineering Works ·{" "}
         <a href="https://www.uniqueroof.net/" rel="external nofollow noopener">uniqueroof.net</a> ·{" "}
-        <a href="https://www.baluengg.com/" rel="external nofollow noopener">baluengg.com</a>
+        <a href="https://baluengineering.com/" rel="external nofollow noopener">baluengineering.com</a>
       </footer>
     </div>
   );
