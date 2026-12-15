@@ -1,3 +1,4 @@
+import { HttpError } from "./errors";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { db } from "./db";
@@ -55,8 +56,4 @@ export async function requireAdmin(): Promise<SessionUser> {
   return u;
 }
 
-export class HttpError extends Error {
-  constructor(public status: number, message: string) {
-    super(message);
-  }
-}
+export { HttpError } from "./errors";

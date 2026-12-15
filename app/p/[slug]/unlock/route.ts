@@ -29,7 +29,11 @@ export const POST = handle(async (req, { params }) => {
   if (!ok) throw new HttpError(401, "Incorrect password");
 
   const token = await issueGrant(slug);
-  const res = Response.redirect(new URL(`/p/${slug}`, req.url), 303);
-  res.headers.append("Set-Cookie", `${grantCookieName(slug)}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${GRANT_TTL}`);
-  return res;
+  return new Response(null, {
+    status: 303,
+    headers: {
+      Location: new URL(`/p/${slug}`, req.url).toString(),
+      "Set-Cookie": `${grantCookieName(slug)}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${GRANT_TTL}`,
+    },
+  });
 });

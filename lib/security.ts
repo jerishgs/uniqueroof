@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
+import { HttpError } from "./errors.ts";
 
 const SLUG_ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789";
 
@@ -27,9 +28,9 @@ export const hashPassword = (plain: string) => bcrypt.hash(plain, 12);
 export const verifyPassword = (plain: string, hash: string) => bcrypt.compare(plain, hash);
 
 export function assertStrongPassword(pw: string): void {
-  if (pw.length < 12) throw new Error("Password must be at least 12 characters");
+  if (pw.length < 12) throw new HttpError(400, "Password must be at least 12 characters");
   if (!/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/[0-9]/.test(pw)) {
-    throw new Error("Password must include upper, lower and a digit");
+    throw new HttpError(400, "Password must include upper, lower and a digit");
   }
 }
 
