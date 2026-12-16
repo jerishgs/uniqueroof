@@ -1,10 +1,10 @@
+import Unavailable from "@/components/Unavailable";
+
 export default function NotFound() {
   return (
-    <main className="center">
-      <div style={{ textAlign: "center" }}>
-        <h1>Not available</h1>
-        <p className="muted">This page does not exist, or the link is no longer active.</p>
-      </div>
-    </main>
+    <Unavailable
+      title="Page not found"
+      body="The page you're looking for doesn't exist, or the link may be incorrect."
+    />
   );
 }
