@@ -12,7 +12,7 @@ export default async function ViewerPage({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const { data: p } = await db()
     .from("projects")
-    .select("client_name, project_name, status, access_type, deleted_at")
+    .select("client_name, project_name, location, status, access_type, deleted_at")
     .eq("slug", slug)
     .maybeSingle();
   if (!p || p.status !== "ACTIVE" || p.deleted_at) notFound();
@@ -22,18 +22,48 @@ export default async function ViewerPage({ params }: { params: Promise<{ slug: s
 
   return (
     <div className="viewer">
-      <header>
-        <div className="logos">
-          <img src="/logo-unique-roof.svg" alt="Unique Roof" />
-          <img src="/logo-balu.svg" alt="Balu Engineering Works" />
+      <header className="vh">
+        <div className="brand">
+          <picture>
+            <source media="(min-width: 769px)" srcSet="/logo-unique-roof.svg" />
+            <img className="logo" src="/logo-unique-roof-square.svg" alt="Unique Roof" width={1080} height={1080} />
+          </picture>
+          <span className="sep" aria-hidden="true" />
+          <picture>
+            <source media="(min-width: 769px)" srcSet="/logo-balu.svg" />
+            <img className="logo" src="/logo-balu-square.svg" alt="Balu Engineering Works" width={1080} height={1080} />
+          </picture>
         </div>
-        <div style={{ textAlign: "right" }}>
+
+        <div className="title">
+          <strong>{p.project_name}</strong>
+          {p.location && <span className="loc">{p.location}</span>}
+        </div>
+
+        <div className="desk-info">
           <strong>{p.client_name}</strong>
-          <div className="muted hide-sm">{p.project_name}</div>
+          <span className="contact">
+            Contact us for queries: <a href="tel:+919842240422" rel="nofollow">+91 98422 40422</a> · <a href="tel:+919842240423" rel="nofollow">+91 98422 40423</a>
+          </span>
         </div>
-        <div className="hide-sm" style={{ fontSize: 12 }}>
-          Contact us for queries: <a href="tel:+919842240422" rel="nofollow">+91 98422 40422</a> · <a href="tel:+919842240423" rel="nofollow">+91 98422 40423</a>
-        </div>
+
+        <details className="menu">
+          <summary aria-label="Open project details">
+            <span /><span /><span />
+          </summary>
+          <div className="panel">
+            <div className="row"><span className="k">Client</span><strong>{p.client_name}</strong></div>
+            <div className="row"><span className="k">Project</span><strong>{p.project_name}</strong></div>
+            {p.location && <div className="row"><span className="k">Location</span><strong>{p.location}</strong></div>}
+            <div className="row contact-m">
+              <span className="k">Contact</span>
+              <span>
+                <a href="tel:+919842240422" rel="nofollow">+91 98422 40422</a><br />
+                <a href="tel:+919842240423" rel="nofollow">+91 98422 40423</a>
+              </span>
+            </div>
+          </div>
+        </details>
       </header>
 
       {needsPassword && !unlocked ? (
@@ -55,10 +85,12 @@ export default async function ViewerPage({ params }: { params: Promise<{ slug: s
         />
       )}
 
-      <footer>
-        Design &amp; Visualisation Rights Reserved © Unique Roof Pvt Ltd &amp; Balu Engineering Works ·{" "}
-        <a href="https://www.uniqueroof.net/" rel="external nofollow noopener">uniqueroof.net</a> ·{" "}
-        <a href="https://baluengineering.com/" rel="external nofollow noopener">baluengineering.com</a>
+      <footer className="vf">
+        <p className="copy">Design &amp; Visualisation Rights Reserved © Unique Roof Pvt Ltd &amp; Balu Engineering Works</p>
+        <nav className="links">
+          <a href="https://www.uniqueroof.net/" rel="external nofollow noopener">uniqueroof.net</a>
+          <a href="https://baluengineering.com/" rel="external nofollow noopener">baluengineering.com</a>
+        </nav>
       </footer>
     </div>
   );
