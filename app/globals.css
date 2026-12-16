@@ -60,13 +60,13 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 /* Desktop (769px and up): horizontal logos, contact block on the right */
 @media (max-width:768px){
-  .viewer .vh{grid-template-columns:auto 1fr;grid-template-rows:auto auto;grid-template-areas:"brand menu" "title title";height:auto;padding:8px 14px 10px;gap:6px 10px}
+  .viewer .vh{grid-template-columns:auto 1fr;grid-template-rows:auto auto;grid-template-areas:"brand menu" "title title";height:auto;padding:6px 14px 6px;gap:2px 10px}
   .viewer .brand{grid-area:brand;gap:12px}
-  .viewer .logo{height:72px;width:72px}
-  .viewer .sep{height:56px}
-  .viewer .title{grid-area:title;flex-direction:column}
-  .viewer .title strong{font-size:15px}
-  .viewer .title .loc{font-size:12px}
+  .viewer .logo{height:60px;width:60px}
+  .viewer .sep{height:44px}
+  .viewer .title{grid-area:title;flex-direction:row;justify-content:center;align-items:baseline;gap:0;margin-top:-2px}
+  .viewer .title strong{font-size:13px;font-weight:600}
+  .viewer .title .loc{display:none}
   .viewer .desk-info{display:none}
   .viewer .menu{display:block;grid-area:menu;justify-self:end;position:static}
   .viewer .menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);border-radius:8px;background:#fff}
@@ -76,7 +76,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
   .viewer .menu .panel{position:absolute;top:100%;right:0;left:0;margin:0;padding:14px 16px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 8px 20px rgba(0,0,0,.12);z-index:10;display:flex;flex-direction:column;gap:10px}
   .viewer .menu .row{display:flex;gap:12px;align-items:baseline;font-size:14px}
   .viewer .menu .k{width:72px;flex:0 0 72px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-  .viewer .menu .contact-m a{color:var(--ink)}
+  .viewer .menu .contact-m{margin-top:4px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.6}
+  .viewer .menu .contact-m a{color:var(--brand);white-space:nowrap}
   .viewer .vh{position:relative}
 }
 @media (min-width:769px){

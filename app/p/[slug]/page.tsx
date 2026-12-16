@@ -41,7 +41,6 @@ export default async function ViewerPage({ params }: { params: Promise<{ slug: s
         </div>
 
         <div className="desk-info">
-          <strong>{p.client_name}</strong>
           <span className="contact">
             Contact us for queries: <a href="tel:+919842240422" rel="nofollow">+91 98422 40422</a> · <a href="tel:+919842240423" rel="nofollow">+91 98422 40423</a>
           </span>
@@ -52,15 +51,11 @@ export default async function ViewerPage({ params }: { params: Promise<{ slug: s
             <span /><span /><span />
           </summary>
           <div className="panel">
-            <div className="row"><span className="k">Client</span><strong>{p.client_name}</strong></div>
             <div className="row"><span className="k">Project</span><strong>{p.project_name}</strong></div>
             {p.location && <div className="row"><span className="k">Location</span><strong>{p.location}</strong></div>}
-            <div className="row contact-m">
-              <span className="k">Contact</span>
-              <span>
-                <a href="tel:+919842240422" rel="nofollow">+91 98422 40422</a><br />
-                <a href="tel:+919842240423" rel="nofollow">+91 98422 40423</a>
-              </span>
+            <div className="contact-m">
+              Contact us for queries:<br />
+              <a href="tel:+919842240422" rel="nofollow">+91 98422 40422</a> · <a href="tel:+919842240423" rel="nofollow">+91 98422 40423</a>
             </div>
           </div>
         </details>
